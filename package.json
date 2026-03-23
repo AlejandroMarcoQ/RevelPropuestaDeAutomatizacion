@@ -1,0 +1,42 @@
+{
+  "name": "cypress-cucumber-e2e-base",
+  "version": "1.0.0",
+  "description": "Cypress base project usado para Revel Renting",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "open:local": "npx cypress open --config-file cypress.local.config.js",
+    "open:des": "npx cypress open --config-file cypress.des.config.js",
+    "run:local": "cypress run --config-file cypress.local.config.js",
+    "run:des": "cypress run --config-file cypress.des.config.js",
+    "report:clean": "rm -rf results/mochawesome",
+    "report:merge": "mochawesome-merge \"results/mochawesome/individual/*.json\" > results/mochawesome/report.json",
+    "report:generate": "marge results/mochawesome/report.json --reportDir results/mochawesome/final --inline",
+    "test:full": "npm run report:clean && cypress run && npm run report:merge && npm run report:generate"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^20.0.5",
+    "@cypress/webpack-preprocessor": "^6.0.1",
+    "cypress": "13.9.0",
+    "cypress-file-upload": "^5.0.8",
+    "cypress-mochawesome-reporter": "^3.8.2",
+    "cypress-multi-reporters": "^1.6.4",
+    "mocha": "^10.4.0",
+    "mocha-junit-reporter": "^2.2.1",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.3.0",
+    "mochawesome-report-generator": "^6.2.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": true,       
+    "stepDefinitions": [
+      "cypress/support/step_definitions/*.js"
+    ],
+    "cucumberJson": {
+      "generate": true,
+      "outputFolder": "results/cucumber/json",
+      "filePrefix": "",
+      "fileSuffix": ".cucumber"
+    }
+  }
+}
